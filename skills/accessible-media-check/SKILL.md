@@ -1,0 +1,39 @@
+---
+name: accessible-media-check
+description: "Check whether a short video conveys key sounds when muted, supports precise replay of a step, and has a transcript that works without the picture. Use for caption, chapter, or descriptive transcript checks."
+---
+
+# Accessible media check
+
+Start with one task the viewer needs to complete, such as identifying which action made a sound or returning to the start of a step. Record the source version, relevant time range, expected facts, and one case that should still work without the proposed change. Use the checks that fit the request.
+
+## Captions with sound off
+
+- Map speech and meaningful non-speech sounds to the source timeline. Identify what each sound tells the viewer. Use a label that describes what is heard, such as “[click]”. State a device outcome only when the source establishes it.
+- Compare the original and revised captions with sound off at the intended display size. Keep the picture and timing fixed. Count missing, extra, or misleading cues. Check just before and at each cue boundary, including a similar action without the sound.
+- Include a sound when omitting it removes information the viewer needs. Leave incidental sounds unlabelled when they add nothing to the task. Read the final caption track or export to verify text and timing.
+
+## Replay a specific step
+
+- Choose the first moment needed to follow the step. Try the available seek controls from the same starting point and count deliberate actions to reach the target. Record actual landing times and whether the landing skips necessary context.
+- If seeking repeatedly misses the start, try a named chapter or timestamp link. Keep fine seeking available for points within a step. Compare against a starting point where the existing seek control already lands correctly.
+- Check the landing timestamp and the caption there. If testing a player, also check the play or pause state after seeking.
+
+## Read without the picture
+
+- Read the transcript alone. Check that it conveys the sequence, essential visual actions, and meaningful sounds. Add short descriptions of missing visual facts at the relevant times.
+- Verify each added description against the source. If the viewer only needs a sound's time and the captions already provide it, a visual description may add nothing for that task. Check that the transcript is reachable without playback.
+
+## Synthetic example
+
+A 12-second clip shows three identical button presses, one in each four-second segment. The button reaches its lowest point at 1.50, 5.50, and 9.50 seconds. Only the second press makes a click. The clip has no speech.
+
+| Check | Expected result |
+| --- | --- |
+| Muted captions | Without a sound cue, one event is missing. A cue reading “[click]” from 5.50 to 6.75 seconds covers that event. Zero cues on the first and third presses. The cue's display duration need not equal the click's duration. |
+| Replay the second segment | From 12.00 seconds, a five-second rewind lands at 7.00, past the click. A link to the second segment lands at 4.00 in one action. From 9.00, both controls land at 4.00 in one action. |
+| Text-only reading | A sound-only cue gives the click's time and describes zero presses. A descriptive transcript lists all three timed presses and places the click on the second. Both convey the time of the click. |
+
+Report what you checked, the before-and-after counts or timestamps, and any limits. A cue list or simulated clock can verify content and timing logic. Device playback, assistive technology, and viewer comprehension need their own evidence.
+
+References for choosing relevant sounds, navigation, and visual descriptions are the W3C WAI guides to [captions](https://www.w3.org/WAI/media/av/captions/), [media players](https://www.w3.org/WAI/media/av/player/), and [transcripts](https://www.w3.org/WAI/media/av/transcripts/).
