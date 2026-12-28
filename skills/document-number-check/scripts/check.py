@@ -9,7 +9,7 @@ from pathlib import Path
 HEADER = ["line_id", "revision", "amount_cents"]
 
 
-def read(stream):
+def read(stream, locations=None):
     rows = csv.reader(stream, strict=True)
     if next(rows, None) != HEADER:
         raise ValueError("Expected exactly " + ",".join(HEADER))
@@ -32,6 +32,8 @@ def read(stream):
         raise ValueError("No data records")
     resolved, review = {}, {}
     for key, (rev, values) in sorted(latest.items()):
+        if locations is not None:
+            locations[key] = sorted(n for rows in values.values() for n in rows)
         raw = next(iter(values))
         if len(values) == 1 and re.fullmatch(r"-?[0-9]+", raw):
             resolved[key] = (rev, int(raw))
@@ -45,10 +47,11 @@ def read(stream):
 
 
 def check(source, export=None):
-    left, a = read(source)
+    source_rows, export_rows = {}, {}
+    left, a = read(source, source_rows if export is not None else None)
     if export is None:
         return dict(source=left, confirmed=sorted(a))
-    right, b = read(export)
+    right, b = read(export, export_rows)
     left_ids = a.keys() | left["review"].keys()
     right_ids = b.keys() | right["review"].keys()
     changed = {k: dict(source=a[k], export=b[k])
@@ -56,7 +59,11 @@ def check(source, export=None):
     diff = dict(source_only=sorted(left_ids - right_ids), export_only=sorted(right_ids - left_ids),
                 revision_or_amount_changed=changed)
     status = "review" if left["review"] or right["review"] or any(diff.values()) else "match"
-    return dict(source=left, export=right, **diff, status=status)
+    # A reviewed key can be present in both files but unresolved on one side.
+    breaks = (left_ids ^ right_ids) | changed.keys() | left["review"].keys() | right["review"].keys()
+    records = {k: {"source": source_rows.get(k, []), "export": export_rows.get(k, [])}
+               for k in sorted(breaks)}
+    return dict(source=left, export=right, **diff, status=status, break_records=records)
 
 
 def demo(last_id):

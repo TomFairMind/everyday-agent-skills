@@ -64,6 +64,12 @@ python3 scripts/check.py original.csv export.csv
 
 The demo reports `source_only=["007"]`, `export_only=["7"]` and `status="review"`. In the revisions example, A, C, D and F total 25,550 cents. B conflicts, E is blank and the full total remains unresolved.
 
+### Find the records to check
+
+In the demo, open record 501 in each list. The `break_records` field points to `007` in the source and `7` in the export. For every difference it shows the latest contributing record numbers on **both** sides. An empty list means the ID is absent there. A disputed ID may be present on both sides, so check the raw values in `review` too.
+
+Numbers start at 1 after the header. They count parsed CSV records, including repeated copies. Earlier revisions are excluded from the pointers. Embedded newlines can make editor line numbers differ. Neither pointer proves which version is correct.
+
 ### What the checker compares
 
 - Use a normalized, comma-separated UTF-8 file. The header must be exactly `line_id,revision,amount_cents`. A UTF-8 BOM is accepted. Use one currency with two decimal places and one scope per comparison. Keep an unchanged copy of the original.
@@ -75,3 +81,5 @@ The demo reports `source_only=["007"]`, `export_only=["7"]` and `status="review"
 ### Design references
 
 The [pandas leading-zero report](https://github.com/pandas-dev/pandas/issues/73145) illustrates how type inference can change a code. [csv-diff](https://github.com/simonw/csv-diff) (Apache-2.0) shows key-based comparison. Here IDs stay as text and competing readings at the latest revision are retained before comparison. The script and fictional data were written for this example.
+
+The [break-trace skill](https://github.com/anthropics/financial-services/blob/main/plugins/agent-plugins/gl-reconciler/skills/break-trace/SKILL.md) (Apache-2.0) helped shape the two-sided trace. This implementation reads only the supplied CSVs.

@@ -86,3 +86,26 @@ class Reconcile(unittest.TestCase):
         self.assertEqual(r["status"], "review")
         self.assertIsNone(r["source"]["total_cents"])
         self.assertEqual(r["source"]["subtotal_cents"], 0)
+
+    def test_locate_each_break_in_latest_records_only(self):
+        left = table("A,2,50", "B,1,15", "A,1,1", "007,1,99", "A,2,50")
+        right = table("A,2,51", "7,1,99", "B,1,15")
+        out = check(left, right)
+        self.assertEqual(out["break_records"], {
+            "007": {"source": [4], "export": []},
+            "7": {"source": [], "export": [2]},
+            "A": {"source": [1, 5], "export": [1]}})
+        self.assertEqual(out["revision_or_amount_changed"]["A"]["source"], (2, 50))
+
+    def test_conflicting_and_blank_locations_on_both_sides(self):
+        left = table("C,2,50", "C,2,55", "D,2,", "C,1,90")
+        right = table("D,2,0", "C,2,50")
+        out = check(left, right)
+        self.assertEqual(out["break_records"]["C"], {"source": [1, 2], "export": [2]})
+        self.assertEqual(out["break_records"]["D"], {"source": [3], "export": [1]})
+        self.assertIsNone(out["source"]["total_cents"])
+
+    def test_unchanged_rows_stay_out_of_locations(self):
+        out = check(table("A,1,5", "A,2,6"), table("A,2,6", "A,2,6"))
+        self.assertEqual(out["break_records"], {})
+        self.assertEqual(out["status"], "match")
