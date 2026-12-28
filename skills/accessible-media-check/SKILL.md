@@ -43,3 +43,17 @@ References for choosing relevant sounds, navigation, and visual descriptions are
 Following the [overlap checks in Subtitle Edit](https://github.com/SubtitleEdit/subtitleedit/blob/2f29b12da8002f4ada16fa7812768977d566e18f/src/libse/Forms/FixCommonErrors/FixOverlappingDisplayTimes.cs), compare adjacent cues in each language. Treat a cue as active from its start up to, but excluding, its end. An English line and its translation can be active together.
 
 Try a reveal at 4.00 s in a 25 fps export. A translation that names the answer at 3.80 s spoils five frames. A prior cue ending at 4.00 s and a new one starting at 4.00 s share zero frames. Keep deliberate overlapping speakers distinguishable. Check the exported picture on mute for cropped characters and player controls covering the lower line. Treat timing arithmetic and playback as separate evidence.
+
+## Can the cue stay up long enough?
+
+Use the project's reading limit and its rule for counting characters. If either is missing, report the timing and leave the verdict open. For a millisecond track, divide the count by the maximum characters per second, multiply by 1,000 and round **up** once. Compare the required duration with the time available before the next protected cue. This check follows a rounding case in [Subtitle Edit's tests](https://github.com/SubtitleEdit/subtitleedit/blob/e1f790381fb83da6fe6af3c3bfe0754cbb4c4195/tests/UI/Logic/CpsHelperTests.cs) ([MIT](https://github.com/SubtitleEdit/subtitleedit/blob/e1f790381fb83da6fe6af3c3bfe0754cbb4c4195/LICENSE)).
+
+For this exercise only, count both brackets in `[click]` and allow 12 characters per second. At 5,500–6,083 ms the sound is labelled on time. The display rounds to 12.0, yet seven characters need 584 ms. With a boundary at 6,100 ms, try ending at 6,084. If the next cue must start at 6,083, flag the conflict. Keep the sound aligned and review the wording or surrounding edit.
+
+Optional check from this skill's folder using Python 3. Supply count, limit, start, end and latest allowed end in milliseconds.
+
+```sh
+python3 -B scripts/cue_budget.py 7 12 5500 6083 6100
+```
+
+Expect `too short`. Change the end to 6084 for `fits`, or keep the original end and change the boundary to 6083 for `no fit`. A result of `fits` covers only the supplied reading rate and boundary. For instance, one character in 84 ms can meet a 12-character-per-second limit while failing a project's minimum display time of 500 ms. Check minimum duration, actual frame boundaries and on-screen readability separately.
