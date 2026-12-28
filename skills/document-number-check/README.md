@@ -1,0 +1,46 @@
+# Document Number Check
+
+**Would you sign off two spending lists just because their totals match?** Try this fictional example on your phone. Check the last line in each column.
+
+|   | Original | Export |
+| --- | ---: | ---: |
+| Data rows | 501 | 501 |
+| Total | $5,035 | $5,035 |
+| Last amount | $35 | $35 |
+| Last reference | **`007`** | **`7`** |
+
+The first 500 records are identical, each worth $10. The last references differ. The checker flags both and leaves them separate. Only the source records can tell you whether those codes refer to the same bill.
+
+### Ask your AI assistant
+
+Give a file-capable assistant [this skill folder](./) and ask it to try the public example first.
+
+> Use document-number-check. Run the fictional demo if you have Python. Compare the references as text. Show me the differences even if both totals agree. What should I check in the original?
+
+[Open the full instructions](SKILL.md) · [Try the revisions example](examples/revisions.csv) · [Download the collection](https://github.com/TomFairMind/everyday-agent-skills/archive/refs/heads/main.zip)
+
+To install in an agent that supports folder-based skills, copy the entire `skills/document-number-check` folder into its skills directory. Keep your originals private. The optional script runs locally, reads files and prints JSON. It has no network calls or package dependencies. Your assistant may have its own data handling settings.
+
+### Run it locally
+
+From this folder with Python 3.9 or newer, run any of these commands. The demo builds both files in memory.
+
+```sh
+python3 scripts/check.py --demo
+python3 scripts/check.py examples/revisions.csv
+python3 scripts/check.py original.csv export.csv
+```
+
+The demo reports `source_only=["007"]`, `export_only=["7"]` and `status="review"`. In the revisions example, A, C, D and F total 25,550 cents. B conflicts, E is blank and the full total remains unresolved.
+
+### What the checker compares
+
+- Use a normalized, comma-separated UTF-8 file. The header must be exactly `line_id,revision,amount_cents`. A UTF-8 BOM is accepted. Use one currency with two decimal places and one scope per comparison. Keep an unchanged copy of the original.
+- Treat IDs as case-sensitive text. A leading zero is significant. Empty IDs, surrounding spaces, invalid revisions and malformed rows stop the check. Revisions are non-negative whole numbers. The highest revision wins only when your source actually uses that convention.
+- For each ID at its highest revision, count identical copies once. Flag different raw readings, even `05` versus `5`. Accept signed integer cents such as `-250` or `0`. Blanks, plus signs, decimals and other unrecognized amounts require review. Locations in `readings` count data records starting at 1, excluding the header.
+- `match` means the resolved ID, numeric revision and amount sets agree. Reordering rows, redundant copies and superseded history do not change that result. Changed pairs are shown as `[revision, amount_cents]`. An unresolved value in either list always gives `review`. A null total is unknown. Successful execution can still return `review`, so inspect the JSON.
+- The script cannot read arbitrary spreadsheets, recover zeros already lost in both copies, determine if a bill is genuine, or establish that money moved. Use the [source inspection steps](SKILL.md) for scans and PDFs.
+
+### Design references
+
+The [pandas leading-zero report](https://github.com/pandas-dev/pandas/issues/73145) illustrates how type inference can change a code. [csv-diff](https://github.com/simonw/csv-diff) (Apache-2.0) shows key-based comparison. Here IDs stay as text and competing readings at the latest revision are retained before comparison. The script and fictional data were written for this example.

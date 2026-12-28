@@ -1,9 +1,11 @@
 ---
 name: document-number-check
-description: Verify amounts extracted from invoices, receipts, and document tables when digits or signs may be clipped, assigned to the wrong cell, repeated by overprinting, or counted twice. Flag uncertain cells with source locations for review.
+description: Verify amounts extracted from invoices, receipts, and document tables when digits or signs may be clipped, assigned to the wrong cell, repeated by overprinting, or counted twice. Compare two normalized CSVs by exact ID and latest revision to catch mismatched references, missing leading zeros, conflicting amounts and blanks even when totals agree.
 ---
 
 # Document number check
+
+For a CSV comparison, keep references as text and ask which revision rule applies. With the exact header `line_id,revision,amount_cents`, one currency and an agreed highest-revision rule, follow the [local checker guide](README.md). Use `python3 scripts/check.py --demo` here for a fictional example. Keep original-only and export-only references separate, even if they look alike. A match between totals cannot settle identity. If the input contract differs, identify the missing mapping before converting a copy. Never overwrite the source.
 
 1. **Locate the amount in the original.** Record the document version, page, row identifier or location, and column. Retain the raw extracted string. Check the row label and column heading before assigning a number to a transaction. Keep the sign, decimal separator, and currency as shown until their meaning is clear.
 2. **Inspect the whole cell and its neighbors.** If a digit or sign touches an edge, inspect a wider area of the original. Keep enough of the adjacent cells to distinguish separate values. A wider read can recover clipped characters or pull in another column. Two reads that share a clipped region can agree and still omit the same characters. Keep ambiguous assignments separate and mark the affected field for review.

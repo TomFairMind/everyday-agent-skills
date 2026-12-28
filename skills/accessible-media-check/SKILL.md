@@ -37,3 +37,9 @@ A 12-second clip shows three identical button presses, one in each four-second s
 Report what you checked, the before-and-after counts or timestamps, and any limits. A cue list or simulated clock can verify content and timing logic. Device playback, assistive technology, and viewer comprehension need their own evidence.
 
 References for choosing relevant sounds, navigation, and visual descriptions are the W3C WAI guides to [captions](https://www.w3.org/WAI/media/av/captions/), [media players](https://www.w3.org/WAI/media/av/player/), and [transcripts](https://www.w3.org/WAI/media/av/transcripts/).
+
+## Check the moment a clue becomes readable
+
+Following the [overlap checks in Subtitle Edit](https://github.com/SubtitleEdit/subtitleedit/blob/2f29b12da8002f4ada16fa7812768977d566e18f/src/libse/Forms/FixCommonErrors/FixOverlappingDisplayTimes.cs), compare adjacent cues in each language. Treat a cue as active from its start up to, but excluding, its end. An English line and its translation can be active together.
+
+Try a reveal at 4.00 s in a 25 fps export. A translation that names the answer at 3.80 s spoils five frames. A prior cue ending at 4.00 s and a new one starting at 4.00 s share zero frames. Keep deliberate overlapping speakers distinguishable. Check the exported picture on mute for cropped characters and player controls covering the lower line. Treat timing arithmetic and playback as separate evidence.

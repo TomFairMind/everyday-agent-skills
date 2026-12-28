@@ -36,3 +36,14 @@ At a reveal, read forward from the clue. What could a first-time reader reasonab
 > His horse took three steps. I caught the sails in my lap.
 
 **Revision check.** Cover the last sentence. The gift is still clear, but the reader has to guess whether the windmill can run. Restore it to make the cost visible. The judges have yet to decide.
+
+## Play both routes after the choice
+
+A clue can leak when two branches rejoin. Adapt the visit tracking in [ink's story state](https://github.com/inkle/ink/blob/4011b8c0a01828c61dd2331613c1038a3a5f294b/ink-engine-runtime/StoryState.cs) into a two-pass read. Write down one fact learned and one action spent on each route. Save at the join. Reload and revisit it once. Listen for a character knowing something they never saw, or for a one-off action that repeats.
+
+| Route into the station | First visit to the platform | After a reload |
+| --- | --- | --- |
+| Exchange the only token for a locker key. Read the letter. | “She's on the night train.” | The clue survives. The machine gives no second key. |
+| Keep the token. Walk past the locker. | “Which train was hers?” | The question remains. The token can still buy one key. |
+
+Try removing the route condition from the first line of dialogue. The second route now gives away the answer. A tabletop read can catch the leak. To check an actual game's save files, run both routes in its build.

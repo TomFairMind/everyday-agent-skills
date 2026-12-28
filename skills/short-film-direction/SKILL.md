@@ -34,3 +34,9 @@ Proposed timing for a ten-second miniature scene. The viewer should discover the
 **Rehearsal check.** Pause just before the nudge. If the tabletop or the hand's shadow already gives away the scale, delay the pullback or change the light. Watch again muted to check that the nudge explains the restart. Then listen for motor noise before the reveal.
 
 For an actual edit, preserve the source and any tracks the user wants kept. Review the exported sequence at normal speed before reporting a fix. Label any untested suggestions as proposals.
+
+## Keep the reveal in sync after a trim
+
+Use a frame count and an explicit end boundary, as in the [OpenTimelineIO timeline tests](https://github.com/AcademySoftwareFoundation/OpenTimelineIO/blob/8d601ce3c8591942306ffb65d46acddec9c6fb7b/tests/test_timeline_algo.py). At 25 frames per second, a 10-second shot contains frames 0 through 249. A clue first appears at frame 150. Remove the first 50 frames and the clue must now enter at frame 100, four seconds into the cut. Check frames 99 and 100, both translations and the sound that gives it away. A subtitle left at six seconds now misses the cue by two seconds.
+
+If the cut lands inside a dissolve, check both source clips for extra usable frames. When only the finished mix is available, mark the transition as baked in. Review the actual export before promising that a move is seamless.
