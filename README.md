@@ -13,10 +13,10 @@
 
 Open a guide and give its contents to your assistant with your request. If your agent supports directory-based skills, copy the selected folder under `skills/` into its skill directory. Keep the folder name and its `SKILL.md` together. Check for an existing folder of the same name before copying. Ask for the skill by name and start with its fictional example.
 
-Each folder works on its own. Each guide works as plain text. Document Number Check also includes an optional Python script. No installation scripts, credentials or background jobs are required. Actual playback, audio review and visual checks require a host that can inspect your source. Keep sensitive documents in an environment you trust. Ask the assistant to distinguish what it checked from what it inferred.
+Each folder works on its own. Each guide works as plain text. Each folder includes an optional offline Python check. No installation scripts, credentials or background jobs are required. Actual playback, audio review and visual checks require a host that can inspect your source. Keep sensitive documents in an environment you trust. Ask the assistant to distinguish what it checked from what it inferred.
 
 ## Check the examples
 
-From the repository root, run `python3 -B -m unittest discover -s tests` for the CSV cases. For the creative guides, try [revisiting a story branch](skills/story-craft/SKILL.md#play-both-routes-after-the-choice), [trimming a reveal](skills/short-film-direction/SKILL.md#keep-the-reveal-in-sync-after-a-trim) or [catching a subtitle spoiler](skills/accessible-media-check/SKILL.md#check-the-moment-a-clue-becomes-readable). These exercises use ideas from ink (MIT), OpenTimelineIO (Apache-2.0) and Subtitle Edit (MIT). Each guide links to its reference.
+From the repository root, run `python3 -B -m unittest discover -s tests` to check CSV record locations, trapped story branches, skipped frames and subtitle timing. For the creative guides, try [revisiting a story branch](skills/story-craft/SKILL.md#play-both-routes-after-the-choice), [trimming a reveal](skills/short-film-direction/SKILL.md#keep-the-reveal-in-sync-after-a-trim) or [catching a subtitle spoiler](skills/accessible-media-check/SKILL.md#check-the-moment-a-clue-becomes-readable). These exercises use ideas from ink (MIT), OpenTimelineIO (Apache-2.0) and Subtitle Edit (MIT). Each guide links to its reference.
 
 [MIT license](LICENSE)
