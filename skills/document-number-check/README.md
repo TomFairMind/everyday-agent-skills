@@ -1,5 +1,36 @@
 # Document Number Check
 
+## Try it on your phone
+
+**Would you reimburse these two school fair expenses?** This fictional example uses two receipts and a claim list. Both sets of numbers look right at first glance.
+
+1. Tap **Copy** in the top right of the box below. If the icon is hidden, select the text and copy it.
+2. Open a new chat in your AI app. Paste the whole example and send it.
+3. Compare the answer with the original receipt numbers below. Your app can use the instructions in this box even if it cannot open links.
+
+```text
+Use Document Number Check.
+Compare IDs as exact text. Keep leading zeros.
+Receipts: 007 $35.00, 018 $12.50
+Claims: 7 $35.00, 018 $12.50
+Show both totals and the unmatched IDs.
+Which original should I check and why?
+Don't assume a duplicate or approve payment.
+```
+
+<details>
+<summary><b>Check your answer</b></summary>
+
+Each list totals <b>$47.50</b>. Receipt <code>018</code> matches. The $35 receipt says <code>007</code> while the claim says <code>7</code>. Check the number on the original $35 receipt and how the claim system records it before drawing a conclusion. A missing zero alone cannot establish a duplicate, fraud or payment.
+
+</details>
+
+**Use your own example.** Replace just the two lines starting with `Receipts` and `Claims` with anonymised references and amounts. Keep the IDs exactly as printed. Leave out names, addresses, account details and private files. Compare like currencies. Always verify against the originals.
+
+This is the text-only exercise. It requires no coding or installation. It does not install a skill, run Python or submit a claim. For larger files, use the optional local checker below.
+
+## Try the 501-row example
+
 **Would you sign off two spending lists just because their totals match?** Try this fictional example on your phone. Check the last line in each column.
 
 |   | Original | Export |
