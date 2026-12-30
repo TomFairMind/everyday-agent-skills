@@ -1,5 +1,7 @@
 # Everyday Agent Skills
 
+**English** · [简体中文](docs/intro/zh-CN.md) · [Español](docs/intro/es.md) · [日本語](docs/intro/ja.md) · [Français](docs/intro/fr.md)
+
 [**Two lists. Same total. Can you spot the difference?**](skills/document-number-check/) Try a 501-row example in Document Number Check. The optional local checker uses only Python's standard library.
 
 | What you want to do | Guide | Try asking |
